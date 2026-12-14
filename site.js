@@ -56,7 +56,7 @@
   const hareketAzalt = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---------- Görev tamamlama ----------
-  const TOPLAM_GOREV = 3;
+  const TOPLAM_GOREV = 4;
   const bittiMi = n => hafiza.al("yzGorev" + n) === "1";
   const bitenSayisi = () => Array.from({ length: TOPLAM_GOREV }, (_, i) => i + 1).filter(bittiMi).length;
 
@@ -70,7 +70,7 @@
       panel.classList.toggle("sessiz", !animasyonlu);
       panel.querySelectorAll(".tamam-ilerleme span").forEach((s, i) => s.classList.toggle("dolu", bittiMi(i + 1)));
       panel.querySelector(".tamam-metin").textContent = biten === TOPLAM_GOREV
-        ? "Üç görevin hepsini bitirdiniz. Tebrikler!"
+        ? "Dört görevin hepsini bitirdiniz. Tebrikler!"
         : `${TOPLAM_GOREV} görevden ${biten} tanesini bitirdiniz.`;
       document.querySelectorAll(`[data-gorev-kart="${no}"]`).forEach(k => k.classList.toggle("bitti", bittiMi(no)));
       panel.hidden = false;

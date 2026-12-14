@@ -11,7 +11,7 @@
      dosyanın adını yazın.
 
   "gorev" alanı dosyanın hangi görevin içinde de
-  görüneceğini belirler (1, 2 veya 3). Boş bırakırsanız
+  görüneceğini belirler (1, 2, 3 veya 4). Boş bırakırsanız
   dosya sadece "Dosyalar" bölümünde görünür.
 
   Yeni dosya eklemek için { ... }, bloğunu kopyalayıp
@@ -20,15 +20,9 @@
 
 const DOSYALAR = [
   {
-    baslik: "Görev 1 – Özetlenecek ders metni",
-    aciklama: "Gemini'ye yükleyip özetleteceğiniz örnek metin.",
-    dosya: "dosyalar/gorev1-ders-metni.pdf",
+    baslik: "İşletme ders notu",
+    aciklama: "GGY 107 İşletme, Doç. Dr. Erol Demir, Ankara Üniversitesi Açık Ders Malzemeleri. Bütün görevlerde bu dosyayı kullanacağız.",
+    dosya: "dosyalar/isletme-ders-notu.pdf",
     gorev: 1
-  },
-  {
-    baslik: "Görev 2 – Soru yazdırılacak konu",
-    aciklama: "Bu metinden yapay zekaya sınav sorusu yazdıracaksınız.",
-    dosya: "dosyalar/gorev2-konu-metni.pdf",
-    gorev: 2
   }
 ];
