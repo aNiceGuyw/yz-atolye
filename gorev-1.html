@@ -17,14 +17,13 @@
 <header class="ust">
   <div class="ust-ic">
     <a class="logo" href="index.html">
-      <span class="logo-isaret" aria-hidden="true">🌿</span>
+      <span class="logo-isaret"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
       <span>Yapay Zeka Atölyesi</span>
     </a>
     <nav aria-label="Ana menü">
       <ul class="menu">
         <li><a href="index.html">Ana Sayfa</a></li>
         <li><a href="hafta-1.html">Haftalar</a></li>
-        <li><a href="notebooklm.html">NotebookLM</a></li>
         <li><a href="uygulama.html" aria-current="page">Uygulama</a></li>
         <li><a href="dosyalar.html">Dosyalar</a></li>
       </ul>
@@ -46,6 +45,13 @@
       </div>
       <h1>Bir PDF'i özetletin</h1>
 
+      <section class="gorev-ozet" aria-labelledby="ozet-baslik">
+        <h2 id="ozet-baslik">Ne yapacaksınız?</h2>
+        <p>Size verdiğimiz bir ders metnini Gemini'ye yükleyeceksiniz. Sonra <strong>kendi yazdığınız bir istekle</strong> bu metni özetleteceksiniz.</p>
+        <p class="sonuc"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg><span><strong>Sonunda elinizde:</strong> Sizin belirlediğiniz uzunlukta ve biçimde bir özet.</span></p>
+      </section>
+
+      <h2 class="adimlar-baslik">Adım adım</h2>
       <ol class="adimlar">
         <li>
           <span class="adim-baslik">PDF'i indirin</span>
@@ -54,7 +60,7 @@
         <li>
           <span class="adim-baslik">Gemini'yi açın</span>
           <span class="adim-acik">Google hesabınızla giriş yapın.</span>
-          <a class="dugme dugme-ikincil adim-dugme" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini'yi aç ↗</a>
+          <a class="dugme dugme-ikincil adim-dugme" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini'yi aç <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
         </li>
         <li>
           <span class="adim-baslik">PDF'i yükleyin</span>
@@ -74,9 +80,21 @@
       </details>
 
       <div class="gorev-alt">
-        <button type="button" class="dugme dugme-ikincil tamam-dugme" data-tamam="1" aria-pressed="false">Tamamladım</button>
-        <a class="dugme" href="gorev-2.html">Sonraki görev →</a>
+        <span class="gorev-sira">Bitirdiniz mi?</span>
+        <button type="button" class="dugme" data-tamam="1">Görevi tamamladım</button>
       </div>
+
+      <section class="tamam-panel" id="tamam-panel" tabindex="-1" aria-live="polite" hidden>
+        <svg class="tamam-isaret" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40"/><path d="M26 43l11 11 21-23"/></svg>
+        <h2>Harika, Görev 1 tamamlandı!</h2>
+        <p class="tamam-metin"></p>
+        <div class="tamam-ilerleme" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="dugmeler">
+          <a class="dugme" href="gorev-2.html">Sonraki göreve geç <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <a class="dugme dugme-ikincil" href="uygulama.html">Tüm görevler</a>
+        </div>
+        <button type="button" class="geri-al">Henüz bitmedi, geri al</button>
+      </section>
     </div>
   </div>
 </main>

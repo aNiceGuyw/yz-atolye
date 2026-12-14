@@ -29,7 +29,7 @@
   document.querySelectorAll("[data-indir]").forEach(alan => {
     const d = dosyalar.find(x => String(x.gorev) === alan.dataset.indir);
     alan.innerHTML = d
-      ? `<a class="dugme adim-dugme" href="${kacis(d.dosya)}" download>⬇ PDF'i indir</a>`
+      ? `<a class="dugme adim-dugme" href="${kacis(d.dosya)}" download><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> PDF'i indir</a>`
       : `<span class="dosya-yok">Dosya henüz eklenmedi</span>`;
   });
 
@@ -39,36 +39,59 @@
     liste.innerHTML = dosyalar.length
       ? dosyalar.map(d => `
         <li class="dosya-kart">
-          <span class="dosya-kart-ikon" aria-hidden="true">📄</span>
+          <span class="dosya-kart-ikon nie-ikon"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>
           <div class="dosya-kart-bilgi"><strong>${kacis(d.baslik)}</strong><span>${kacis(d.aciklama)}</span></div>
-          <a class="dugme dugme-kucuk" href="${kacis(d.dosya)}" download>⬇ İndir</a>
+          <a class="dugme dugme-kucuk" href="${kacis(d.dosya)}" download><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> İndir</a>
         </li>`).join("")
       : `<li class="dosya-yok">Henüz dosya eklenmedi.</li>`;
   }
 
+  const hareketAzalt = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   // ---------- Görev tamamlama ----------
+  const TOPLAM_GOREV = 3;
+  const bittiMi = n => hafiza.al("yzGorev" + n) === "1";
+  const bitenSayisi = () => Array.from({ length: TOPLAM_GOREV }, (_, i) => i + 1).filter(bittiMi).length;
+
   const tamamDugme = document.querySelector("[data-tamam]");
-  if (tamamDugme) {
-    const anahtar = "yzGorev" + tamamDugme.dataset.tamam;
-    const goster = bitti => {
-      tamamDugme.setAttribute("aria-pressed", String(bitti));
-      tamamDugme.textContent = bitti ? "✓ Tamamlandı" : "Tamamladım";
+  const panel = document.getElementById("tamam-panel");
+  if (tamamDugme && panel) {
+    const no = tamamDugme.dataset.tamam;
+    const alt = document.querySelector(".gorev-alt");
+    const panelGoster = (animasyonlu) => {
+      const biten = bitenSayisi();
+      panel.classList.toggle("sessiz", !animasyonlu);
+      panel.querySelectorAll(".tamam-ilerleme span").forEach((s, i) => s.classList.toggle("dolu", bittiMi(i + 1)));
+      panel.querySelector(".tamam-metin").textContent = biten === TOPLAM_GOREV
+        ? "Üç görevin hepsini bitirdiniz. Tebrikler!"
+        : `${TOPLAM_GOREV} görevden ${biten} tanesini bitirdiniz.`;
+      panel.hidden = false;
+      alt.hidden = true;
+      if (animasyonlu) {
+        panel.scrollIntoView({ behavior: hareketAzalt ? "auto" : "smooth", block: "center" });
+        panel.focus({ preventScroll: true });
+      }
     };
-    goster(hafiza.al(anahtar) === "1");
-    tamamDugme.addEventListener("click", () => {
-      const bitti = tamamDugme.getAttribute("aria-pressed") !== "true";
-      hafiza.yaz(anahtar, bitti ? "1" : "0");
-      goster(bitti);
+    if (bittiMi(no)) panelGoster(false);
+    tamamDugme.addEventListener("click", () => { hafiza.yaz("yzGorev" + no, "1"); panelGoster(true); });
+    panel.querySelector(".geri-al").addEventListener("click", () => {
+      hafiza.yaz("yzGorev" + no, "0");
+      panel.hidden = true;
+      alt.hidden = false;
+      tamamDugme.focus();
     });
   }
+
   document.querySelectorAll("[data-gorev-kart]").forEach(kart => {
-    if (hafiza.al("yzGorev" + kart.dataset.gorevKart) === "1") {
+    if (bittiMi(kart.dataset.gorevKart)) {
       kart.classList.add("bitti");
       kart.querySelector(".gorev-kart-no").setAttribute("aria-label", "Tamamlandı");
     }
   });
+  const hepsiBitti = document.getElementById("hepsi-bitti");
+  if (hepsiBitti) hepsiBitti.hidden = bitenSayisi() !== TOPLAM_GOREV;
 
-  // ---------- NotebookLM animasyonları ----------
+  // ---------- NotebookLM animasyonu ----------
   const ANIMASYONLAR = {
     temel: [
       { baslik: "Yeni bir not defteri açın",
@@ -79,22 +102,13 @@
         metin: "Ortadaki <strong>Sohbet</strong> kutusuna sorunuzu yazın. NotebookLM yalnızca yüklediğiniz kaynaklara bakarak cevap verir." },
       { baslik: "Cevabı kaynağından kontrol edin",
         metin: "Cevaptaki <strong>küçük numaralara</strong> tıklayın. Solda, bilginin belgede geçtiği yer vurgulanır." },
+      { baslik: "İsterseniz daha fazla kaynak ekleyin",
+        metin: "Aynı not defterine birden fazla belge ekleyebilirsiniz. NotebookLM hepsini birlikte okur. Cevaptaki numaraların <strong>rengi</strong>, bilginin hangi belgeden geldiğini gösterir." },
       { baslik: "Stüdyo'dan hazır çıktı alın",
         metin: "Sağdaki <strong>Stüdyo</strong>'da tek tıkla <strong>Sesli Özet</strong>, <strong>Zihin Haritası</strong>, <strong>Bilgi Kartları</strong> ya da <strong>Test</strong> oluşturabilirsiniz." }
-    ],
-    coklu: [
-      { baslik: "Birkaç kaynak ekleyin",
-        metin: "Aynı not defterine istediğiniz kadar belge ekleyebilirsiniz: makaleler, ders notları, web siteleri, YouTube videoları. Hepsi solda <strong>alt alta</strong> listelenir." },
-      { baslik: "Kaynakları karşılaştırın",
-        metin: "\"Bu kaynaklar X konusunda nerede ayrışıyor?\" gibi sorular sorun. Cevaptaki <strong>numaraların rengi</strong>, bilginin hangi belgeden geldiğini gösterir." },
-      { baslik: "Hangi kaynakların kullanılacağını seçin",
-        metin: "Her kaynağın yanında bir <strong>işaret kutusu</strong> var. İşareti kaldırdığınız belge cevaplarda <strong>kullanılmaz</strong>. Sadece belli belgelerle çalışmak için idealdir." },
-      { baslik: "Her kaynağın kendi özetine bakın",
-        metin: "Soldaki bir belgenin adına tıklayın. O belgenin <strong>kısa özeti</strong> ve <strong>ana konuları</strong> açılır. Hangi belgede ne olduğunu hızlıca hatırlarsınız." }
     ]
   };
 
-  const hareketAzalt = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   document.querySelectorAll(".nlm[data-animasyon]").forEach(nlm => {
     const adimlar = ANIMASYONLAR[nlm.dataset.animasyon];

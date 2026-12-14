@@ -17,14 +17,13 @@
 <header class="ust">
   <div class="ust-ic">
     <a class="logo" href="index.html">
-      <span class="logo-isaret" aria-hidden="true">🌿</span>
+      <span class="logo-isaret"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
       <span>Yapay Zeka Atölyesi</span>
     </a>
     <nav aria-label="Ana menü">
       <ul class="menu">
         <li><a href="index.html">Ana Sayfa</a></li>
         <li><a href="hafta-1.html" aria-current="page">Haftalar</a></li>
-        <li><a href="notebooklm.html">NotebookLM</a></li>
         <li><a href="uygulama.html">Uygulama</a></li>
         <li><a href="dosyalar.html">Dosyalar</a></li>
       </ul>
@@ -68,14 +67,14 @@
       </p>
 
       <div class="ne-ise-yarar">
-        <div class="nie"><span class="nie-ikon" aria-hidden="true">📄</span><strong>Özetler</strong><span>Uzun makaleleri dakikalar içinde özetler.</span></div>
-        <div class="nie"><span class="nie-ikon" aria-hidden="true">🔍</span><strong>Karşılaştırır</strong><span>Birden fazla kaynağı yan yana inceler.</span></div>
-        <div class="nie"><span class="nie-ikon" aria-hidden="true">🎧</span><strong>Sesli özet</strong><span>Belgeleri iki kişinin sohbeti gibi dinletir.</span></div>
-        <div class="nie"><span class="nie-ikon" aria-hidden="true">📝</span><strong>Test hazırlar</strong><span>Ders notundan soru ve bilgi kartı çıkarır.</span></div>
+        <div class="nie"><span class="nie-ikon"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></span><strong>Özetler</strong><span>Uzun makaleleri dakikalar içinde özetler.</span></div>
+        <div class="nie"><span class="nie-ikon"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><strong>Karşılaştırır</strong><span>Birden fazla kaynağı yan yana inceler.</span></div>
+        <div class="nie"><span class="nie-ikon"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></span><strong>Sesli özet</strong><span>Belgeleri iki kişinin sohbeti gibi dinletir.</span></div>
+        <div class="nie"><span class="nie-ikon"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg></span><strong>Test hazırlar</strong><span>Ders notundan soru ve bilgi kartı çıkarır.</span></div>
       </div>
 
       <div class="pufler">
-        <h3><span aria-hidden="true">💡</span> Püf noktaları</h3>
+        <h3><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg> Püf noktaları</h3>
         <ul>
           <li><strong>Kaynak numaralarına tıklayın.</strong> Cevaptaki küçük numaralar, bilginin belgedeki yerini gösterir. Kontrol etmenin en kolay yolu budur.</li>
           <li><strong>Bir konu, bir not defteri.</strong> Her ders ya da proje için ayrı bir not defteri açmak düzeni korur.</li>
@@ -83,9 +82,78 @@
         </ul>
       </div>
 
-      <nav class="sayfa-gecis" aria-label="Haftalar arası geçiş">
+      <section class="bolum-ayrac" id="notebooklm" aria-labelledby="nlm-baslik">
+        <h2 id="nlm-baslik">NotebookLM, adım adım</h2>
+        <p>Animasyon adımları kendiliğinden ilerletir. İsterseniz durdurup kendi hızınızda gezebilirsiniz.</p>
+
+        <div class="nlm nlm1" data-animasyon="temel">
+          <div class="nlm-sahne" aria-hidden="true">
+            <div class="tarayici">
+              <div class="tarayici-ust"><span class="nokta"></span><span class="nokta"></span><span class="nokta"></span><span class="adres">notebooklm.google.com</span></div>
+              <div class="nlm-ekran nlm-ana">
+                <p class="nlm-ana-baslik">NotebookLM'e hoş geldiniz</p>
+                <div class="nlm-ana-satir">
+                  <div class="nlm-yeni">＋<br>Yeni oluştur</div>
+                  <div class="nlm-defter">Eski not defteri</div>
+                  <div class="nlm-defter">Makaleler</div>
+                </div>
+                <div class="imlec"></div>
+              </div>
+              <div class="nlm-ekran nlm-defter-ekran">
+                <div class="panel panel-kaynak">
+                  <p class="panel-baslik">Kaynaklar</p>
+                  <div class="kaynak-ekle">＋ Kaynak ekle</div>
+                  <div class="kaynak-oge"><span class="k-renk"></span> Ders_notu.pdf <span class="tik">✓</span></div>
+                  <div class="kaynak-oge ek-kaynak k-mavi"><span class="k-renk"></span> Makale_A.pdf <span class="tik">✓</span></div>
+                  <div class="kaynak-oge ek-kaynak k-bal"><span class="k-renk"></span> Makale_B.pdf <span class="tik">✓</span></div>
+                  <div class="kaynak-alinti">"…hücre döngüsü dört evreden oluşur…"</div>
+                </div>
+                <div class="panel panel-sohbet">
+                  <p class="panel-baslik">Sohbet</p>
+                  <div class="balon balon-soru tekli">Bu metnin ana fikirleri neler?</div>
+                  <div class="balon balon-cevap tekli">Metin üç ana fikir üzerine kurulu: hücre döngüsünün evreleri<span class="atif">1</span>, mitozun önemi<span class="atif">2</span> ve…</div>
+                  <div class="balon balon-soru coklu">Üç kaynak bu konuda neyi farklı söylüyor?</div>
+                  <div class="balon balon-cevap coklu">Ders notu evreleri tanımlıyor<span class="atif atif-yesil">1</span>, A makalesi süreyi ölçüyor<span class="atif atif-mavi">2</span>, B ise hataları inceliyor<span class="atif atif-bal">3</span>.</div>
+                  <div class="sohbet-kutu">Kaynaklarınız hakkında soru sorun…</div>
+                </div>
+                <div class="panel panel-studyo">
+                  <p class="panel-baslik">Stüdyo</p>
+                  <div class="studyo-izgara">
+                    <div class="studyo-oge studyo-ses">Sesli Özet</div>
+                    <div class="studyo-oge">Video Özet</div>
+                    <div class="studyo-oge">Zihin Haritası</div>
+                    <div class="studyo-oge">Raporlar</div>
+                    <div class="studyo-oge">Bilgi Kartları</div>
+                    <div class="studyo-oge">Test</div>
+                  </div>
+                  <div class="dalga"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        <div class="nlm-anlatim">
+          <p class="nlm-sayac"></p>
+          <h3></h3>
+          <p class="nlm-metin" aria-live="polite"></p>
+          <div class="nlm-noktalar" role="group" aria-label="Adımlar"></div>
+          <div class="nlm-kontrol">
+            <button type="button" class="dugme dugme-ikincil dugme-kucuk nlm-geri">← Önceki</button>
+            <button type="button" class="dugme dugme-ikincil dugme-kucuk nlm-oynat" aria-pressed="true">⏸ Durdur</button>
+            <button type="button" class="dugme dugme-kucuk nlm-ileri">Sonraki →</button>
+          </div>
+        </div>
+        </div>
+
+        <div class="uc-bolum">
+          <div class="uc-kart"><strong>Sol: Kaynaklar</strong><span>Yüklediğiniz belgeler burada durur.</span></div>
+          <div class="uc-kart"><strong>Orta: Sohbet</strong><span>Belgeleriniz hakkında soru sorduğunuz yer.</span></div>
+          <div class="uc-kart"><strong>Sağ: Stüdyo</strong><span>Tek tıkla sesli özet, zihin haritası, test gibi çıktılar.</span></div>
+        </div>
+      </section>
+
+      <nav class="sayfa-gecis" aria-label="Sayfalar arası geçiş">
         <a class="dugme dugme-ikincil" href="hafta-2.html">← 2. Hafta</a>
-        <a class="dugme" href="notebooklm.html">NotebookLM'i adım adım görün →</a>
+        <a class="dugme" href="uygulama.html">Bu haftanın görevleri <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </nav>
     </div>
   </div>

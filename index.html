@@ -17,14 +17,13 @@
 <header class="ust">
   <div class="ust-ic">
     <a class="logo" href="index.html">
-      <span class="logo-isaret" aria-hidden="true">🌿</span>
+      <span class="logo-isaret"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
       <span>Yapay Zeka Atölyesi</span>
     </a>
     <nav aria-label="Ana menü">
       <ul class="menu">
         <li><a href="index.html" aria-current="page">Ana Sayfa</a></li>
         <li><a href="hafta-1.html">Haftalar</a></li>
-        <li><a href="notebooklm.html">NotebookLM</a></li>
         <li><a href="uygulama.html">Uygulama</a></li>
         <li><a href="dosyalar.html">Dosyalar</a></li>
       </ul>
@@ -39,29 +38,61 @@
 <main id="icerik">
 <div class="sayfa">
     <div class="kap">
-      <p class="ust-baslik">Akademisyenler için uygulamalı atölye</p>
-      <h1>Yapay zekayla, kendi hızınızda.</h1>
-      <p class="giris-metin">
-        Şimdiye kadar konuştuklarımızın sade bir özeti ve bu haftaki uygulamanın rehberi burada.
-        Acele etmenize gerek yok. Bir şeyi bozma ihtimaliniz yok.
-      </p>
-      <div class="kartlar">
-        <a class="kart" href="hafta-1.html">
-          <span class="kart-ikon" aria-hidden="true">📚</span>
-          <strong>Geçen haftalar</strong>
-          <span>Ne öğrendik, nelere dikkat edelim?</span>
-        </a>
-        <a class="kart" href="notebooklm.html">
-          <span class="kart-ikon" aria-hidden="true">🗂️</span>
-          <strong>NotebookLM rehberi</strong>
-          <span>Ekran ekran, adım adım.</span>
-        </a>
-        <a class="kart kart-vurgu" href="uygulama.html">
-          <span class="kart-ikon" aria-hidden="true">✍️</span>
-          <strong>Bu hafta: Sıra sizde</strong>
-          <span>Üç kısa uygulama görevi.</span>
-        </a>
+      <div class="ana-ust">
+        <div>
+          <p class="ust-baslik">Akademisyenler için uygulamalı atölye</p>
+          <h1>Yapay zekayla, kendi hızınızda.</h1>
+          <p class="giris-metin">
+            Şimdiye kadar konuştuklarımızın sade bir özeti ve bu haftaki uygulamanın rehberi burada.
+            Acele etmenize gerek yok. Bir şeyi bozma ihtimaliniz yok.
+          </p>
+          <div class="ana-dugmeler">
+            <a class="dugme" href="uygulama.html">Bu haftanın görevleri <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <a class="dugme dugme-ikincil" href="hafta-1.html">Geçen haftalar</a>
+          </div>
+        </div>
+
+        <aside class="bu-hafta" aria-labelledby="bu-hafta-baslik">
+          <span class="etiket">4. Hafta · Bu hafta</span>
+          <h2 id="bu-hafta-baslik">Sıra sizde</h2>
+          <p>Öğrendiklerimizi üç kısa görevle kendiniz deneyeceksiniz.</p>
+          <ol class="mini-liste">
+            <li><span class="mini-no">1</span> Bir PDF'i Gemini'ye özetletin</li>
+            <li><span class="mini-no">2</span> Gemini'ye sınav sorusu yazdırın</li>
+            <li><span class="mini-no">3</span> Belgeyi NotebookLM'de inceleyin</li>
+          </ol>
+          <a class="dugme dugme-ikincil dugme-kucuk" href="gorev-1.html">Görev 1'den başla <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </aside>
       </div>
+
+      <section class="program" aria-labelledby="program-baslik">
+        <div class="program-baslik">
+          <h2 id="program-baslik">Atölye programı</h2>
+          <span class="gorev-sira">4 hafta</span>
+        </div>
+        <ol class="program-liste">
+          <li><a class="program-satir" href="hafta-1.html">
+            <span class="program-no">01</span>
+            <span class="program-metin"><strong>Tanışma</strong><span>Yapay zeka nedir, ne değildir, nelere dikkat etmeli?</span></span>
+            <span class="program-sag">Özeti oku <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a></li>
+          <li><a class="program-satir" href="hafta-2.html">
+            <span class="program-no">02</span>
+            <span class="program-metin"><strong>Prompt yazımı</strong><span>İyi bir isteğin dört parçası: Rol, Hedef kitle, Görev, Biçim.</span></span>
+            <span class="program-sag">Özeti oku <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a></li>
+          <li><a class="program-satir" href="hafta-3.html">
+            <span class="program-no">03</span>
+            <span class="program-metin"><strong>Video ve NotebookLM</strong><span>Kendi belgelerinizle çalışan yapay zeka, adım adım.</span></span>
+            <span class="program-sag">Özeti oku <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a></li>
+          <li><a class="program-satir" href="uygulama.html">
+            <span class="program-no">04</span>
+            <span class="program-metin"><strong>Uygulama</strong><span>Üç kısa görevle öğrendiklerinizi deneyin.</span></span>
+            <span class="program-sag"><span class="etiket">Bu hafta</span></span>
+          </a></li>
+        </ol>
+      </section>
     </div>
   </div>
 </main>
