@@ -417,3 +417,4 @@ a:hover { color: var(--adacayi-koyu); text-decoration-thickness: 2.5px; }
 }
 .izlence .site-adi, .izlence .site-adi[aria-current] { display: block; padding: 0; background: none; box-shadow: none; font-weight: 600; }
 .izlence .site-adi:hover { background: none; }
+.yakinda-isaret { margin-left: auto; font-size: .78rem; font-weight: 700; color: var(--murekkep-2); border: 1px solid var(--sis-koyu); padding: 0 8px; border-radius: 999px; white-space: nowrap; align-self: center; }
