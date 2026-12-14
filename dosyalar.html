@@ -3,53 +3,66 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dosyalar · Yapay Zeka Atölyesi</title>
+  <title>Dosyalar | Yapay Zeka Atölyesi</title>
   <meta name="description" content="Akademisyenler için uygulamalı yapay zeka atölyesi.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="stil.css?v=4">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stil.css?v=6">
 </head>
 <body>
-
 <a class="atla" href="#icerik">İçeriğe geç</a>
+<div class="duzen">
 
-<header class="ust">
-  <div class="ust-ic">
-    <a class="logo" href="index.html">
-      <span class="logo-isaret"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
-      <span>Yapay Zeka Atölyesi</span>
-    </a>
-    <nav aria-label="Ana menü">
-      <ul class="menu">
-        <li><a href="index.html">Ana Sayfa</a></li>
-        <li><a href="hafta-1.html">Haftalar</a></li>
-        <li><a href="uygulama.html">Uygulama</a></li>
-        <li><a href="dosyalar.html" aria-current="page">Dosyalar</a></li>
-      </ul>
-    </nav>
-    <div class="yazi-boyutu" role="group" aria-label="Yazı boyutu">
-      <button type="button" data-boyut="-1" aria-label="Yazıyı küçült">A−</button>
-      <button type="button" data-boyut="1" aria-label="Yazıyı büyüt">A+</button>
+  <aside class="izlence" id="izlence">
+    <div class="izlence-ust">
+      <div>
+        <a class="site-adi" href="index.html">Yapay Zeka Atölyesi</a>
+        <p class="site-alt">Akademisyenler için dört haftalık uygulamalı atölye</p>
+      </div>
+      <button type="button" class="menu-dugme" aria-expanded="false" aria-controls="izlence-govde"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg> Menü</button>
     </div>
-  </div>
-</header>
+    <div class="izlence-govde" id="izlence-govde">
+      <nav aria-label="İzlence">
+        <h2 class="izlence-baslik">İzlence</h2>
+        <ol class="izlence-liste">
+          <li><a href="hafta-1.html"><span class="izlence-no">1</span> Tanışma</a></li>
+          <li><a href="hafta-2.html"><span class="izlence-no">2</span> Prompt yazımı</a></li>
+          <li><a href="hafta-3.html"><span class="izlence-no">3</span> Video ve NotebookLM</a></li>
+          <li>
+            <a href="uygulama.html"><span class="izlence-no">4</span> Uygulama <span class="bu-hafta-isaret">Bu hafta</span></a>
+            <ul class="gorev-alt-liste">
+              <li><a href="gorev-1.html" data-gorev-kart="1"><span class="durum" aria-hidden="true"></span> Görev 1: PDF özetletme</a></li>
+              <li><a href="gorev-2.html" data-gorev-kart="2"><span class="durum" aria-hidden="true"></span> Görev 2: Soru yazdırma</a></li>
+              <li><a href="gorev-3.html" data-gorev-kart="3"><span class="durum" aria-hidden="true"></span> Görev 3: NotebookLM'de inceleme</a></li>
+            </ul>
+          </li>
+        </ol>
+        <div class="izlence-ayrac"></div>
+        <ul>
+          <li><a href="dosyalar.html" aria-current="page">Dosyalar</a></li>
+        </ul>
+      </nav>
+      <div class="yazi-boyutu" role="group" aria-label="Yazı boyutu">
+        <span>Yazı boyutu</span>
+        <button type="button" data-boyut="-1" aria-label="Yazıyı küçült">A−</button>
+        <button type="button" data-boyut="1" aria-label="Yazıyı büyüt">A+</button>
+      </div>
+    </div>
+  </aside>
 
-<main id="icerik">
-<div class="sayfa">
-    <div class="kap kap-dar">
-      <h1>Dosyalar</h1>
-      <p class="giris-metin">Atölyede kullanacağımız belgelerin hepsi burada.</p>
+  <main class="icerik" id="icerik">
+    <div class="sayfa">
+<h1>Dosyalar</h1>
+      <p class="giris">Atölyede kullanacağımız belgelerin hepsi burada.</p>
       <ul class="dosya-listesi" id="dosya-listesi"></ul>
+
+      <p class="alt-not">Yapay Zeka Atölyesi, akademisyenler için uygulamalı yapay zeka eğitimi.</p>
     </div>
-  </div>
-</main>
+  </main>
+</div>
 
-<footer class="alt">
-  <p>Yapay Zeka Atölyesi · Akademisyenler için uygulamalı yapay zeka</p>
-</footer>
-
-<script src="ayarlar.js?v=4"></script>
-<script src="site.js?v=4"></script>
+<script src="ayarlar.js?v=6"></script>
+<script src="site.js?v=6"></script>
 </body>
 </html>

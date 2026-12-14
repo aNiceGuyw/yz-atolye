@@ -22,6 +22,13 @@
     boyutUygula();
   }));
 
+  // ---------- Telefonda menü ----------
+  const menuDugme = document.querySelector(".menu-dugme");
+  if (menuDugme) menuDugme.addEventListener("click", () => {
+    const acik = document.getElementById("izlence").classList.toggle("acik");
+    menuDugme.setAttribute("aria-expanded", String(acik));
+  });
+
   // ---------- Dosyalar ----------
   const dosyalar = (typeof DOSYALAR !== "undefined" && Array.isArray(DOSYALAR)) ? DOSYALAR : [];
 
@@ -57,7 +64,7 @@
   const panel = document.getElementById("tamam-panel");
   if (tamamDugme && panel) {
     const no = tamamDugme.dataset.tamam;
-    const alt = document.querySelector(".gorev-alt");
+    const alt = document.querySelector(".gorev-son");
     const panelGoster = (animasyonlu) => {
       const biten = bitenSayisi();
       panel.classList.toggle("sessiz", !animasyonlu);
@@ -65,6 +72,7 @@
       panel.querySelector(".tamam-metin").textContent = biten === TOPLAM_GOREV
         ? "Üç görevin hepsini bitirdiniz. Tebrikler!"
         : `${TOPLAM_GOREV} görevden ${biten} tanesini bitirdiniz.`;
+      document.querySelectorAll(`[data-gorev-kart="${no}"]`).forEach(k => k.classList.toggle("bitti", bittiMi(no)));
       panel.hidden = false;
       alt.hidden = true;
       if (animasyonlu) {
@@ -77,6 +85,7 @@
     panel.querySelector(".geri-al").addEventListener("click", () => {
       hafiza.yaz("yzGorev" + no, "0");
       panel.hidden = true;
+      document.querySelectorAll(`[data-gorev-kart="${no}"]`).forEach(k => k.classList.remove("bitti"));
       alt.hidden = false;
       tamamDugme.focus();
     });
@@ -85,7 +94,8 @@
   document.querySelectorAll("[data-gorev-kart]").forEach(kart => {
     if (bittiMi(kart.dataset.gorevKart)) {
       kart.classList.add("bitti");
-      kart.querySelector(".gorev-kart-no").setAttribute("aria-label", "Tamamlandı");
+      kart.querySelector(".gorev-kart-no")?.setAttribute("aria-label", "Tamamlandı");
+      kart.setAttribute("title", "Tamamlandı");
     }
   });
   const hepsiBitti = document.getElementById("hepsi-bitti");
@@ -140,7 +150,7 @@
     const oynatma = durum => {
       if (!durum) gorundu = true; // kullanıcı müdahale ettiyse başa sarma
       oynuyor = durum;
-      oynatDugme.textContent = oynuyor ? "⏸ Durdur" : "▶ Oynat";
+      oynatDugme.textContent = oynuyor ? "Durdur" : "Oynat";
       oynatDugme.setAttribute("aria-pressed", String(oynuyor));
       zamanla();
     };
