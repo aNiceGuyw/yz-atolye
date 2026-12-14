@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Görev 1 · Yapay Zeka Atölyesi</title>
+  <meta name="description" content="Akademisyenler için uygulamalı yapay zeka atölyesi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<header class="ust">
+  <div class="ust-ic">
+    <a class="logo" href="index.html">
+      <span class="logo-isaret" aria-hidden="true">🌿</span>
+      <span>Yapay Zeka Atölyesi</span>
+    </a>
+    <nav aria-label="Ana menü">
+      <ul class="menu">
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="hafta-1.html">Haftalar</a></li>
+        <li><a href="notebooklm.html">NotebookLM</a></li>
+        <li><a href="uygulama.html" aria-current="page">Uygulama</a></li>
+        <li><a href="dosyalar.html">Dosyalar</a></li>
+      </ul>
+    </nav>
+    <div class="yazi-boyutu" role="group" aria-label="Yazı boyutu">
+      <button type="button" data-boyut="-1" aria-label="Yazıyı küçült">A−</button>
+      <button type="button" data-boyut="1" aria-label="Yazıyı büyüt">A+</button>
+    </div>
+  </div>
+</header>
+
+<main id="icerik">
+<div class="sayfa">
+    <div class="kap kap-dar">
+      <a class="geri" href="uygulama.html">← Tüm görevler</a>
+      <div class="gorev-ust">
+        <span class="gorev-sira">Görev 1 / 3</span>
+        <span class="arac arac-gemini">Gemini</span>
+      </div>
+      <h1>Bir PDF'i özetletin</h1>
+
+      <ol class="adimlar">
+        <li>
+          <span class="adim-baslik">PDF'i indirin</span>
+          <div data-indir="1"></div>
+        </li>
+        <li>
+          <span class="adim-baslik">Gemini'yi açın</span>
+          <span class="adim-acik">Google hesabınızla giriş yapın.</span>
+          <a class="dugme dugme-ikincil adim-dugme" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini'yi aç ↗</a>
+        </li>
+        <li>
+          <span class="adim-baslik">PDF'i yükleyin</span>
+          <span class="adim-acik">Yazı kutusundaki <span class="tus">＋</span> işaretine, sonra <strong>Dosya yükle</strong>'ye tıklayın.</span>
+        </li>
+        <li>
+          <span class="adim-baslik">Kendi isteğinizi yazın</span>
+          <span class="adim-acik">Dört parçayı hatırlayın: Rol, Hedef kitle, Görev, Biçim.</span>
+        </li>
+      </ol>
+
+      <details class="ipucu">
+        <summary>İpucu göster</summary>
+        <div class="ipucu-ic">
+          <p class="sablon">"Sen bir <u>&nbsp;…alanınız…&nbsp;</u> öğretim üyesisin. Bu PDF'i <u>&nbsp;…kimler için…&nbsp;</u> özetlemeni istiyorum. Özet <u>&nbsp;…kaç madde…&nbsp;</u> olsun ve <u>&nbsp;…nasıl bir dille…&nbsp;</u> yazılsın."</p>
+        </div>
+      </details>
+
+      <div class="gorev-alt">
+        <button type="button" class="dugme dugme-ikincil tamam-dugme" data-tamam="1" aria-pressed="false">Tamamladım</button>
+        <a class="dugme" href="gorev-2.html">Sonraki görev →</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="alt">
+  <p>Yapay Zeka Atölyesi · Akademisyenler için uygulamalı yapay zeka</p>
+</footer>
+
+<script src="ayarlar.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

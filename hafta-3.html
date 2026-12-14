@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3. Hafta · Yapay Zeka Atölyesi</title>
+  <meta name="description" content="Akademisyenler için uygulamalı yapay zeka atölyesi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<header class="ust">
+  <div class="ust-ic">
+    <a class="logo" href="index.html">
+      <span class="logo-isaret" aria-hidden="true">🌿</span>
+      <span>Yapay Zeka Atölyesi</span>
+    </a>
+    <nav aria-label="Ana menü">
+      <ul class="menu">
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="hafta-1.html" aria-current="page">Haftalar</a></li>
+        <li><a href="notebooklm.html">NotebookLM</a></li>
+        <li><a href="uygulama.html">Uygulama</a></li>
+        <li><a href="dosyalar.html">Dosyalar</a></li>
+      </ul>
+    </nav>
+    <div class="yazi-boyutu" role="group" aria-label="Yazı boyutu">
+      <button type="button" data-boyut="-1" aria-label="Yazıyı küçült">A−</button>
+      <button type="button" data-boyut="1" aria-label="Yazıyı büyüt">A+</button>
+    </div>
+  </div>
+</header>
+
+<main id="icerik">
+<div class="sayfa">
+    <div class="kap">
+    <nav class="hafta-sekme" aria-label="Haftalar">
+      <a href="hafta-1.html">1. Hafta</a>
+      <a href="hafta-2.html">2. Hafta</a>
+      <a href="hafta-3.html" aria-current="page">3. Hafta</a>
+    </nav>
+      <p class="ust-baslik">3. Hafta</p>
+      <h1>Yapay zeka ile video ve NotebookLM</h1>
+
+      <h2>Kısaca: Yapay zekanın ürettiği videolar</h2>
+      <p>
+        Yapay zeka artık yazılı bir tariften birkaç saniyelik gerçekçi videolar üretebiliyor.
+        Ders materyali, tanıtım ya da bir kavramı canlandırmak için kullanılabilir.
+      </p>
+      <div class="pufler">
+        <ul>
+          <li><strong>Gördüğünüz her videoya inanmayın.</strong> Çok gerçekçi görünen bir video tamamen üretilmiş olabilir.</li>
+          <li><strong>Video araçlarına da prompt yazılır.</strong> Sahneyi, ışığı ve kamera açısını ne kadar net tarif ederseniz sonuç o kadar iyi olur.</li>
+        </ul>
+      </div>
+
+      <h2>Asıl konumuz: NotebookLM</h2>
+      <p>
+        NotebookLM, Google'ın <strong>sizin belgelerinizle çalışan</strong> yapay zeka aracıdır.
+        Ona makalelerinizi, ders notlarınızı ya da PDF'lerinizi yüklersiniz. Sorularınızı
+        <strong>yalnızca bu kaynaklara dayanarak</strong> cevaplar ve her cevabın yanında bilgiyi hangi kaynaktan aldığını gösterir.
+        Bu yüzden akademik çalışmada genel sohbet araçlarına göre çok daha güvenilirdir.
+      </p>
+
+      <div class="ne-ise-yarar">
+        <div class="nie"><span class="nie-ikon" aria-hidden="true">📄</span><strong>Özetler</strong><span>Uzun makaleleri dakikalar içinde özetler.</span></div>
+        <div class="nie"><span class="nie-ikon" aria-hidden="true">🔍</span><strong>Karşılaştırır</strong><span>Birden fazla kaynağı yan yana inceler.</span></div>
+        <div class="nie"><span class="nie-ikon" aria-hidden="true">🎧</span><strong>Sesli özet</strong><span>Belgeleri iki kişinin sohbeti gibi dinletir.</span></div>
+        <div class="nie"><span class="nie-ikon" aria-hidden="true">📝</span><strong>Test hazırlar</strong><span>Ders notundan soru ve bilgi kartı çıkarır.</span></div>
+      </div>
+
+      <div class="pufler">
+        <h3><span aria-hidden="true">💡</span> Püf noktaları</h3>
+        <ul>
+          <li><strong>Kaynak numaralarına tıklayın.</strong> Cevaptaki küçük numaralar, bilginin belgedeki yerini gösterir. Kontrol etmenin en kolay yolu budur.</li>
+          <li><strong>Bir konu, bir not defteri.</strong> Her ders ya da proje için ayrı bir not defteri açmak düzeni korur.</li>
+          <li><strong>Belgede olmayanı bilmez.</strong> Bu bir eksiklik değil, güvenilirliğinin sebebidir.</li>
+        </ul>
+      </div>
+
+      <nav class="sayfa-gecis" aria-label="Haftalar arası geçiş">
+        <a class="dugme dugme-ikincil" href="hafta-2.html">← 2. Hafta</a>
+        <a class="dugme" href="notebooklm.html">NotebookLM'i adım adım görün →</a>
+      </nav>
+    </div>
+  </div>
+</main>
+
+<footer class="alt">
+  <p>Yapay Zeka Atölyesi · Akademisyenler için uygulamalı yapay zeka</p>
+</footer>
+
+<script src="ayarlar.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
