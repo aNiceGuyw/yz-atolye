@@ -56,37 +56,94 @@
   const hareketAzalt = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---------- Görev tamamlama ----------
-  const TOPLAM_GOREV = 7;
+  const TOPLAM_GOREV = 8;
   const bittiMi = n => hafiza.al("yzGorev" + n) === "1";
   const bitenSayisi = () => Array.from({ length: TOPLAM_GOREV }, (_, i) => i + 1).filter(bittiMi).length;
+
+  // Kutlama: konfeti
+  const konfeti = tuval => {
+    const dpr = window.devicePixelRatio || 1, w = innerWidth, h = innerHeight;
+    tuval.width = w * dpr; tuval.height = h * dpr;
+    const c = tuval.getContext("2d"); c.scale(dpr, dpr);
+    const renkler = ["#3B6B52", "#F6E27A", "#44689C", "#A2731D", "#85507E", "#8DB39E", "#F2C94C"];
+    const parcalar = Array.from({ length: 170 }, (_, i) => {
+      const soldan = i % 2 === 0;
+      return {
+        x: soldan ? -10 : w + 10, y: h * 0.75,
+        vx: (soldan ? 1 : -1) * (6 + Math.random() * 11), vy: -(10 + Math.random() * 13),
+        g: 0.32 + Math.random() * 0.12, r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.35,
+        s: 7 + Math.random() * 7, renk: renkler[i % renkler.length]
+      };
+    });
+    const bas = performance.now(), SURE = 2800;
+    const kare = t => {
+      const gecen = t - bas;
+      c.clearRect(0, 0, w, h);
+      for (const p of parcalar) {
+        p.vx *= 0.985; p.vy = p.vy * 0.985 + p.g; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        c.save(); c.globalAlpha = Math.max(0, 1 - Math.max(0, gecen - 1600) / 1200);
+        c.translate(p.x, p.y); c.rotate(p.r); c.fillStyle = p.renk; c.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); c.restore();
+      }
+      if (gecen < SURE && !tuval.closest("[hidden]")) requestAnimationFrame(kare); else c.clearRect(0, 0, w, h);
+    };
+    requestAnimationFrame(kare);
+  };
 
   const tamamDugme = document.querySelector("[data-tamam]");
   const panel = document.getElementById("tamam-panel");
   if (tamamDugme && panel) {
-    const no = tamamDugme.dataset.tamam;
-    const alt = document.querySelector(".gorev-son");
-    const panelGoster = (animasyonlu) => {
-      const biten = bitenSayisi();
-      panel.classList.toggle("sessiz", !animasyonlu);
-      panel.querySelectorAll(".tamam-ilerleme span").forEach((s, i) => s.classList.toggle("dolu", bittiMi(i + 1)));
-      panel.querySelector(".tamam-metin").textContent = biten === TOPLAM_GOREV
-        ? "Yedi görevin hepsini bitirdiniz. Tebrikler!"
-        : `${TOPLAM_GOREV} görevden ${biten} tanesini bitirdiniz.`;
-      document.querySelectorAll(`[data-gorev-kart="${no}"]`).forEach(k => k.classList.toggle("bitti", bittiMi(no)));
-      panel.hidden = false;
-      alt.hidden = true;
-      if (animasyonlu) {
-        panel.scrollIntoView({ behavior: hareketAzalt ? "auto" : "smooth", block: "center" });
-        panel.focus({ preventScroll: true });
-      }
+    const no = Number(tamamDugme.dataset.tamam);
+    const cubuk = document.getElementById("tamam-cubuk");
+    const cubukBilgi = cubuk.querySelector(".tamam-cubuk-bilgi");
+    const cubukBitti = cubuk.querySelector(".tamam-cubuk-bitti");
+
+    const durumGuncelle = () => {
+      const bitti = bittiMi(no);
+      tamamDugme.hidden = bitti; cubukBilgi.hidden = bitti; cubukBitti.hidden = !bitti;
+      cubuk.classList.toggle("bitti", bitti);
+      document.querySelectorAll(`[data-gorev-kart="${no}"]`).forEach(k => k.classList.toggle("bitti", bitti));
     };
-    if (bittiMi(no)) panelGoster(false);
-    tamamDugme.addEventListener("click", () => { hafiza.yaz("yzGorev" + no, "1"); panelGoster(true); });
+    const kutlamaAc = () => {
+      const biten = bitenSayisi(), hepsi = biten === TOPLAM_GOREV;
+      panel.querySelectorAll(".tamam-ilerleme span").forEach((s, i) => {
+        s.classList.toggle("dolu", bittiMi(i + 1));
+        s.classList.toggle("yeni", i + 1 === no);
+      });
+      panel.querySelector("#kutlama-baslik").textContent = hepsi ? "Hepsini bitirdiniz!" : "Tebrikler!";
+      panel.querySelector(".tamam-metin").textContent = hepsi
+        ? "Bu haftanın bütün görevlerini tamamladınız. Eline sağlık!"
+        : `${TOPLAM_GOREV} görevden ${biten} tanesini bitirdiniz.`;
+      panel.hidden = false;
+      document.body.classList.add("kutlama-acik");
+      (panel.querySelector(".dugmeler .dugme") || panel.querySelector(".geri-al")).focus();
+      if (!hareketAzalt) konfeti(panel.querySelector(".konfeti"));
+    };
+    const kutlamaKapat = () => {
+      panel.hidden = true;
+      document.body.classList.remove("kutlama-acik");
+    };
+
+    durumGuncelle();
+    tamamDugme.addEventListener("click", () => {
+      hafiza.yaz("yzGorev" + no, "1");
+      durumGuncelle();
+      kutlamaAc();
+    });
+    panel.addEventListener("click", e => { if (e.target === panel) { kutlamaKapat(); cubukBitti.querySelector("a")?.focus(); } });
+    document.addEventListener("keydown", e => {
+      if (panel.hidden) return;
+      if (e.key === "Escape") { kutlamaKapat(); cubukBitti.querySelector("a")?.focus(); }
+      if (e.key === "Tab") {
+        const odak = [...panel.querySelectorAll("a, button")];
+        const ilk = odak[0], son = odak[odak.length - 1];
+        if (e.shiftKey && document.activeElement === ilk) { e.preventDefault(); son.focus(); }
+        else if (!e.shiftKey && document.activeElement === son) { e.preventDefault(); ilk.focus(); }
+      }
+    });
     panel.querySelector(".geri-al").addEventListener("click", () => {
       hafiza.yaz("yzGorev" + no, "0");
-      panel.hidden = true;
-      document.querySelectorAll(`[data-gorev-kart="${no}"]`).forEach(k => k.classList.remove("bitti"));
-      alt.hidden = false;
+      kutlamaKapat();
+      durumGuncelle();
       tamamDugme.focus();
     });
   }
@@ -174,7 +231,7 @@
 // ---------- E-posta kopyalama ----------
 document.querySelectorAll("[data-kopyala]").forEach(dugme => {
   dugme.addEventListener("click", async () => {
-    const metin = "Konu: " + dugme.dataset.konu + "\n\n" + document.getElementById(dugme.dataset.kopyala).innerText;
+    const metin = (dugme.dataset.konu ? "Konu: " + dugme.dataset.konu + "\n\n" : "") + document.getElementById(dugme.dataset.kopyala).innerText;
     try {
       await navigator.clipboard.writeText(metin);
     } catch {

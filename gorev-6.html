@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="stil.css?v=13">
+  <link rel="stylesheet" href="stil.css?v=16">
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -39,6 +39,7 @@
               <li><a href="gorev-5.html" data-gorev-kart="5"><span class="durum" aria-hidden="true"></span> Görev 5: E-postaya cevap</a></li>
               <li><a href="gorev-6.html" aria-current="page" data-gorev-kart="6"><span class="durum" aria-hidden="true"></span> Görev 6: Sigorta poliçesini sorma</a></li>
               <li><a href="gorev-7.html" data-gorev-kart="7"><span class="durum" aria-hidden="true"></span> Görev 7: Excel'de yardım alma</a></li>
+              <li><a href="gorev-8.html" data-gorev-kart="8"><span class="durum" aria-hidden="true"></span> Görev 8: Dilekçe yazdırma</a></li>
             </ul>
           </li>
           <li><a href="hafta-5.html"><span class="izlence-no">5</span> 5. hafta <span class="yakinda-isaret">Yakında</span></a></li>
@@ -59,7 +60,7 @@
   <main class="icerik" id="icerik">
     <div class="sayfa">
 <a class="geri" href="uygulama.html">Tüm görevler</a>
-      <p class="gorev-bilgi">Görev 6 / 7, Gemini ile</p>
+      <p class="gorev-bilgi">Görev 6 / 8, Gemini ile</p>
       <h1>Bir sigorta poliçesini Gemini'ye sorun</h1>
       <p class="giris">Sigorta poliçeleri uzun ve karışıktır. Bir sorunun cevabı çoğu zaman üç dört maddeye dağılmıştır: biri kapsamı, biri limiti, biri istisnayı söyler. Bunun için örnek bir konut sigortası poliçesi hazırladık. Sigortalı siz olsaydınız neyi merak ederdiniz?</p>
       <p class="sonuc"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg><span><strong>Sonunda elinizde:</strong> <span class="fosfor">Poliçeden sorularınıza, madde numarasıyla birlikte cevaplar.</span></span></p>
@@ -100,42 +101,41 @@
         </div>
       </details>
 
-      <details class="ipucu">
-        <summary>Doğru cevaplar (kontrol için)</summary>
-        <div class="ipucu-ic">
-          <ul>
-            <li><strong>Dizüstü bilgisayar: 10.000 TL.</strong> Komşudan gelen su da dahili sudur (Madde 1-d). Bilgisayar elektronik cihaz limitine tabidir (3.4). 2,5 yaşında olduğu için %30 indirim: 28.000 TL (Ek-1). Cihaz başına limit 15.000 TL (Tablo 1). En yüksek muafiyet olan dahili su muafiyeti düşülür: 15.000 TL'nin %10'u 1.500 TL, ama en az 5.000 TL (Madde 5). Sonuç: 15.000 − 5.000 = 10.000 TL.</li>
-            <li><strong>Yazlık: Ödemez.</strong> 45 günden uzun boş kalan ev "ikamet edilmeyen konut" sayılır (1-f) ve bu dönemde hırsızlık teminat dışıdır (7.7). Sigortacıya önceden bildirilseydi ek primle ödenirdi (10.2).</li>
-            <li><strong>Cep telefonu: Ödemez.</strong> Cep telefonları hiçbir teminatın kapsamında değildir (1-b ve 7.9).</li>
-            <li><strong>Otel: 25.000 TL.</strong> Dahili su teminat altındadır, bu yüzden geçici ikamet masrafı ödenir (3.6): günde 2.500 TL × 10 gün. Muafiyet yoktur, otel faturası istenir (Ek-2).</li>
-          </ul>
-          <p style="margin:14px 0 0">Gemini bunlardan birini yanlış hesaplarsa harika: hangi maddeyi atladığını sorun.</p>
-        </div>
-      </details>
 
-      <div class="gorev-son">
-        <p>Bitirdiniz mi?</p>
-        <button type="button" class="dugme" data-tamam="6">Görevi tamamladım</button>
+      <div class="tamam-cubuk" id="tamam-cubuk">
+        <div class="tamam-cubuk-bilgi">
+          <span class="tamam-cubuk-ust">Görev 6 / 8</span>
+          <span class="tamam-cubuk-soru">Adımları bitirince buraya basın</span>
+        </div>
+        <button type="button" class="dugme tamam-dugme" data-tamam="6"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Görevi tamamladım</button>
+        <div class="tamam-cubuk-bitti" hidden>
+          <span class="tamam-rozet"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Tamamlandı</span>
+          <a class="dugme" href="gorev-7.html">Görev 7'e geç</a>
+        </div>
       </div>
 
-      <section class="tamam-panel" id="tamam-panel" tabindex="-1" aria-live="polite" hidden>
-        <svg class="tamam-isaret" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40"/><path d="M26 43l11 11 21-23"/></svg>
-        <h2>Görev 6 tamamlandı</h2>
-        <p class="tamam-metin"></p>
-        <div class="tamam-ilerleme" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="dugmeler">
-          <a class="dugme" href="gorev-7.html">Görev 7'e geç</a>
-          <a class="dugme dugme-ikincil" href="uygulama.html">Tüm görevler</a>
+      <div class="kutlama" id="tamam-panel" role="dialog" aria-modal="true" aria-labelledby="kutlama-baslik" hidden>
+        <canvas class="konfeti" aria-hidden="true"></canvas>
+        <div class="kutlama-kart">
+          <svg class="tamam-isaret" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40"/><path d="M26 43l11 11 21-23"/></svg>
+          <p class="kutlama-ust">Görev 6 tamamlandı</p>
+          <h2 id="kutlama-baslik">Tebrikler!</h2>
+          <p class="tamam-metin"></p>
+          <div class="tamam-ilerleme" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="dugmeler">
+            <a class="dugme" href="gorev-7.html">Görev 7'e geç</a>
+            <a class="dugme dugme-ikincil" href="uygulama.html">Tüm görevler</a>
+          </div>
+          <button type="button" class="geri-al">Henüz bitmedi, geri al</button>
         </div>
-        <button type="button" class="geri-al">Henüz bitmedi, geri al</button>
-      </section>
+      </div>
 
       <p class="alt-not">Yapay Zeka Atölyesi, akademisyenler için uygulamalı yapay zeka eğitimi.</p>
     </div>
   </main>
 </div>
 
-<script src="ayarlar.js?v=13"></script>
-<script src="site.js?v=13"></script>
+<script src="ayarlar.js?v=16"></script>
+<script src="site.js?v=16"></script>
 </body>
 </html>

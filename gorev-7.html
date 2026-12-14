@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="stil.css?v=13">
+  <link rel="stylesheet" href="stil.css?v=16">
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -39,6 +39,7 @@
               <li><a href="gorev-5.html" data-gorev-kart="5"><span class="durum" aria-hidden="true"></span> Görev 5: E-postaya cevap</a></li>
               <li><a href="gorev-6.html" data-gorev-kart="6"><span class="durum" aria-hidden="true"></span> Görev 6: Sigorta poliçesini sorma</a></li>
               <li><a href="gorev-7.html" aria-current="page" data-gorev-kart="7"><span class="durum" aria-hidden="true"></span> Görev 7: Excel'de yardım alma</a></li>
+              <li><a href="gorev-8.html" data-gorev-kart="8"><span class="durum" aria-hidden="true"></span> Görev 8: Dilekçe yazdırma</a></li>
             </ul>
           </li>
           <li><a href="hafta-5.html"><span class="izlence-no">5</span> 5. hafta <span class="yakinda-isaret">Yakında</span></a></li>
@@ -59,7 +60,7 @@
   <main class="icerik" id="icerik">
     <div class="sayfa">
 <a class="geri" href="uygulama.html">Tüm görevler</a>
-      <p class="gorev-bilgi">Görev 7 / 7, Gemini ile</p>
+      <p class="gorev-bilgi">Görev 7 / 8, Gemini ile</p>
       <h1>Excel'de takıldığınızı sorun</h1>
       <p class="giris">Bölüm sekreteri size 40 öğrencinin vize ve final notlarının olduğu bir Excel dosyası gönderdi. Dönem sonu notunu hesaplamanız gerekiyor: vizenin yüzde 40'ı, finalin yüzde 60'ı. Ama Excel'de formül yazmayı bilmiyorsunuz. Bunu Gemini'ye adım adım anlattıracaksınız.</p>
       <p class="sonuc"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg><span><strong>Sonunda elinizde:</strong> <span class="fosfor">Excel'de dönem sonu notunu hesaplamanın adım adım tarifi.</span></span></p>
@@ -94,29 +95,40 @@
       </details>
 
 
-      <div class="gorev-son">
-        <p>Bitirdiniz mi?</p>
-        <button type="button" class="dugme" data-tamam="7">Görevi tamamladım</button>
+      <div class="tamam-cubuk" id="tamam-cubuk">
+        <div class="tamam-cubuk-bilgi">
+          <span class="tamam-cubuk-ust">Görev 7 / 8</span>
+          <span class="tamam-cubuk-soru">Adımları bitirince buraya basın</span>
+        </div>
+        <button type="button" class="dugme tamam-dugme" data-tamam="7"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Görevi tamamladım</button>
+        <div class="tamam-cubuk-bitti" hidden>
+          <span class="tamam-rozet"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Tamamlandı</span>
+          <a class="dugme" href="gorev-8.html">Görev 8'e geç</a>
+        </div>
       </div>
 
-      <section class="tamam-panel" id="tamam-panel" tabindex="-1" aria-live="polite" hidden>
-        <svg class="tamam-isaret" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40"/><path d="M26 43l11 11 21-23"/></svg>
-        <h2>Görev 7 tamamlandı</h2>
-        <p class="tamam-metin"></p>
-        <div class="tamam-ilerleme" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="dugmeler">
-          
-          <a class="dugme " href="uygulama.html">Tüm görevler</a>
+      <div class="kutlama" id="tamam-panel" role="dialog" aria-modal="true" aria-labelledby="kutlama-baslik" hidden>
+        <canvas class="konfeti" aria-hidden="true"></canvas>
+        <div class="kutlama-kart">
+          <svg class="tamam-isaret" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40"/><path d="M26 43l11 11 21-23"/></svg>
+          <p class="kutlama-ust">Görev 7 tamamlandı</p>
+          <h2 id="kutlama-baslik">Tebrikler!</h2>
+          <p class="tamam-metin"></p>
+          <div class="tamam-ilerleme" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="dugmeler">
+            <a class="dugme" href="gorev-8.html">Görev 8'e geç</a>
+            <a class="dugme dugme-ikincil" href="uygulama.html">Tüm görevler</a>
+          </div>
+          <button type="button" class="geri-al">Henüz bitmedi, geri al</button>
         </div>
-        <button type="button" class="geri-al">Henüz bitmedi, geri al</button>
-      </section>
+      </div>
 
       <p class="alt-not">Yapay Zeka Atölyesi, akademisyenler için uygulamalı yapay zeka eğitimi.</p>
     </div>
   </main>
 </div>
 
-<script src="ayarlar.js?v=13"></script>
-<script src="site.js?v=13"></script>
+<script src="ayarlar.js?v=16"></script>
+<script src="site.js?v=16"></script>
 </body>
 </html>
