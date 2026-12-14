@@ -1,0 +1,8 @@
+Bu klasöre PDF dosyalarınızı koyun.
+
+Sonra ana klasördeki "ayarlar.js" dosyasını açıp
+dosyanın adını listeye yazın. Ayrıntılı açıklama o dosyanın en üstünde.
+
+Dosya adlarında Türkçe karakter ve boşluk kullanmayın:
+  İyi:  hucre-bolunmesi.pdf
+  Kötü: Hücre Bölünmesi.pdf

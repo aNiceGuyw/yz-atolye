@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yapay Zeka Atölyesi</title>
+  <meta name="description" content="Akademisyenler için uygulamalı yapay zeka atölyesi: haftalık özetler ve uygulama görevleri.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<header class="ust">
+  <div class="ust-ic">
+    <a class="logo" href="#basla" aria-label="Yapay Zeka Atölyesi, sayfanın başı">
+      <span class="logo-isaret" aria-hidden="true">🌿</span>
+      <span>Yapay Zeka Atölyesi</span>
+    </a>
+    <nav aria-label="Ana menü">
+      <ul class="menu">
+        <li><a href="#haftalar">Geçen Haftalar</a></li>
+        <li><a href="#notebooklm">NotebookLM Rehberi</a></li>
+        <li><a href="#bu-hafta" class="menu-vurgu">Bu Hafta: Uygulama</a></li>
+        <li><a href="#dosyalar">Dosyalar</a></li>
+      </ul>
+    </nav>
+    <div class="yazi-boyutu" role="group" aria-label="Yazı boyutu">
+      <button type="button" data-boyut="-1" aria-label="Yazıyı küçült">A−</button>
+      <button type="button" data-boyut="1" aria-label="Yazıyı büyüt">A+</button>
+    </div>
+  </div>
+</header>
+
+<main id="icerik">
+
+  <!-- ========== GİRİŞ ========== -->
+  <section id="basla" class="giris">
+    <div class="kap">
+      <p class="ust-baslik">Akademisyenler için uygulamalı atölye</p>
+      <h1>Yapay zekayla, kendi hızınızda.</h1>
+      <p class="giris-metin">
+        Bu sayfa şimdiye kadar konuştuklarımızın sade bir özeti ve bu haftaki uygulamanın rehberi.
+        Acele etmenize gerek yok. Bir şeyi bozma ihtimaliniz yok.
+        Takıldığınız her yerde yanınızdayım.
+      </p>
+      <div class="giris-kartlar">
+        <a class="giris-kart" href="#haftalar">
+          <span class="giris-kart-no">1</span>
+          <span><strong>Geçen haftalar</strong><br>Ne öğrendik, nelere dikkat edelim?</span>
+        </a>
+        <a class="giris-kart" href="#notebooklm">
+          <span class="giris-kart-no">2</span>
+          <span><strong>NotebookLM rehberi</strong><br>Ekran ekran, adım adım.</span>
+        </a>
+        <a class="giris-kart giris-kart-vurgu" href="#bu-hafta">
+          <span class="giris-kart-no">3</span>
+          <span><strong>Bu hafta: Sıra sizde</strong><br>Uygulama görevleri burada.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== GEÇEN HAFTALAR ========== -->
+  <section id="haftalar" class="bolum">
+    <div class="kap">
+      <h2>Geçen haftalarda neler yaptık?</h2>
+      <p class="bolum-aciklama">Her haftanın kısa özeti ve akılda tutulması gereken püf noktaları.</p>
+
+      <!-- HAFTA 1 -->
+      <article class="hafta" aria-labelledby="h1-baslik">
+        <div class="hafta-etiket">1. Hafta</div>
+        <div class="hafta-govde">
+          <h3 id="h1-baslik">Tanışma: Yapay zeka nedir, ne değildir?</h3>
+          <p>
+            Gemini, ChatGPT gibi yapay zeka sohbet araçlarını <strong>çok okumuş ama zaman zaman yanılan bir asistan</strong>
+            gibi düşünebiliriz. Ona yazıyla bir şey sorarız ya da bir iş veririz, o da bize yazıyla cevap verir.
+            İlk hafta birbirimizi tanıdık, beklentilerimizi konuştuk ve bu araçların neler yapabildiğine birlikte göz attık.
+          </p>
+          <div class="pufler">
+            <h4><span aria-hidden="true">💡</span> Akılda kalsın</h4>
+            <ul>
+              <li><strong>Arama motoru değil, sohbet ortağıdır.</strong> Cevabı beğenmezseniz "daha kısa yaz" ya da "örnek ver" diyerek düzeltebilirsiniz.</li>
+              <li><strong>Emin bir dille yanlış bilgi verebilir.</strong> Buna "halüsinasyon" deniyor. Kaynakları, rakamları ve alıntıları mutlaka kontrol edin.</li>
+              <li><strong>Kişisel veri yazmayın.</strong> Öğrenci adı, not, kimlik bilgisi gibi bilgileri paylaşmayın.</li>
+              <li><strong>Son söz sizde.</strong> Yapay zeka taslak hazırlar. Alanınızın uzmanı sizsiniz.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- HAFTA 2 -->
+      <article class="hafta" aria-labelledby="h2-baslik">
+        <div class="hafta-etiket">2. Hafta</div>
+        <div class="hafta-govde">
+          <h3 id="h2-baslik">Prompt yazımı: İyi istek, iyi cevap</h3>
+          <p>
+            <strong>Prompt</strong>, yapay zekaya yazdığımız istektir. Yapay zeka aklımızı okuyamaz.
+            Ne istediğimizi ne kadar açık anlatırsak cevap o kadar işimize yarar.
+            İyi bir prompt genellikle <strong>dört parçadan</strong> oluşur:
+          </p>
+
+          <ol class="formul" aria-label="İyi bir promptun dört parçası">
+            <li class="formul-parca">
+              <span class="formul-no" aria-hidden="true">1</span>
+              <strong>Rol</strong>
+              <span class="formul-acik">Kim gibi düşünsün?</span>
+              <span class="formul-ornek">"Sen deneyimli bir biyoloji öğretim üyesisin."</span>
+            </li>
+            <li class="formul-parca">
+              <span class="formul-no" aria-hidden="true">2</span>
+              <strong>Bağlam</strong>
+              <span class="formul-acik">Durum ne, kim için?</span>
+              <span class="formul-ornek">"Lisans 1. sınıf öğrencilerine hücre bölünmesini anlatacağım."</span>
+            </li>
+            <li class="formul-parca">
+              <span class="formul-no" aria-hidden="true">3</span>
+              <strong>Görev</strong>
+              <span class="formul-acik">Tam olarak ne yapsın?</span>
+              <span class="formul-ornek">"Konuyu özetleyen bir ders notu hazırla."</span>
+            </li>
+            <li class="formul-parca">
+              <span class="formul-no" aria-hidden="true">4</span>
+              <strong>Biçim</strong>
+              <span class="formul-acik">Cevap nasıl görünsün?</span>
+              <span class="formul-ornek">"Madde madde, en fazla bir sayfa, sade bir Türkçeyle."</span>
+            </li>
+          </ol>
+
+          <div class="karsilastir">
+            <div class="karsilastir-kutu zayif">
+              <p class="karsilastir-baslik"><span aria-hidden="true">✗</span> Zayıf prompt</p>
+              <p class="karsilastir-metin">"Hücre bölünmesini anlat."</p>
+              <p class="karsilastir-not">Kime, ne uzunlukta, hangi amaçla? Yapay zeka tahmin etmek zorunda kalır.</p>
+            </div>
+            <div class="karsilastir-kutu guclu">
+              <p class="karsilastir-baslik"><span aria-hidden="true">✓</span> Güçlü prompt</p>
+              <p class="karsilastir-metin">"Sen deneyimli bir biyoloji öğretim üyesisin. Lisans 1. sınıf öğrencilerine hücre bölünmesini anlatacağım. Konuyu özetleyen bir ders notu hazırla. Madde madde, en fazla bir sayfa, sade bir Türkçeyle yaz."</p>
+            </div>
+          </div>
+
+          <div class="pufler">
+            <h4><span aria-hidden="true">💡</span> Püf noktaları</h4>
+            <ul>
+              <li><strong>İlk cevap bir taslaktır.</strong> "Daha kısa yap", "bir örnek ekle", "daha resmî yaz" diyerek sohbet içinde geliştirin.</li>
+              <li><strong>Hedef kitleyi söyleyin.</strong> Lisans öğrencisi, yüksek lisans ya da genel okuyucu için cevaplar çok farklı olur.</li>
+              <li><strong>Sınır koyun.</strong> Uzunluğu, dili ve tonu belirtin: "300 kelimeyi geçmesin", "akademik bir dille" gibi.</li>
+              <li><strong>Örnek verin.</strong> İstediğiniz tarzda kısa bir örnek göstermek, uzun bir açıklamadan daha etkilidir.</li>
+              <li><strong>Dürüstlük isteyin.</strong> Promptun sonuna "Emin olmadığın yerleri belirt." ekleyin.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- HAFTA 3 -->
+      <article class="hafta" aria-labelledby="h3-baslik">
+        <div class="hafta-etiket">3. Hafta</div>
+        <div class="hafta-govde">
+          <h3 id="h3-baslik">Yapay zeka ile video ve NotebookLM</h3>
+
+          <h4 class="ara-baslik">Kısaca: Yapay zekanın ürettiği videolar</h4>
+          <p>
+            Yapay zeka artık yazılı bir tariften birkaç saniyelik gerçekçi videolar üretebiliyor.
+            Ders materyali, tanıtım ya da bir kavramı canlandırmak için kullanılabilir.
+          </p>
+          <div class="pufler pufler-kucuk">
+            <ul>
+              <li><strong>Gördüğünüz her videoya inanmayın.</strong> Çok gerçekçi görünen bir video tamamen üretilmiş olabilir.</li>
+              <li><strong>Bunu öğrencilerinizle de konuşun.</strong> Eleştirel bakış, bu dönemin en önemli becerilerinden biri.</li>
+            </ul>
+          </div>
+
+          <h4 class="ara-baslik">Asıl konumuz: NotebookLM</h4>
+          <p>
+            NotebookLM, Google'ın <strong>sizin belgelerinizle çalışan</strong> yapay zeka aracıdır.
+            Ona makalelerinizi, ders notlarınızı ya da PDF'lerinizi yüklersiniz. Sorularınızı
+            <strong>yalnızca bu kaynaklara dayanarak</strong> cevaplar ve her cevabın yanında bilgiyi hangi kaynaktan aldığını gösterir.
+            Bu yüzden akademik çalışmada genel sohbet araçlarına göre çok daha güvenilirdir.
+          </p>
+
+          <div class="ne-ise-yarar">
+            <div class="nie"><span class="nie-ikon" aria-hidden="true">📄</span><strong>Özetler</strong><span>Uzun makaleleri dakikalar içinde özetler.</span></div>
+            <div class="nie"><span class="nie-ikon" aria-hidden="true">🔍</span><strong>Karşılaştırır</strong><span>Birden fazla kaynağı yan yana inceler.</span></div>
+            <div class="nie"><span class="nie-ikon" aria-hidden="true">🎧</span><strong>Sesli özet</strong><span>Belgeleri iki kişinin sohbeti gibi dinletir.</span></div>
+            <div class="nie"><span class="nie-ikon" aria-hidden="true">📝</span><strong>Test hazırlar</strong><span>Ders notundan soru ve bilgi kartı çıkarır.</span></div>
+          </div>
+
+          <div class="pufler">
+            <h4><span aria-hidden="true">💡</span> Püf noktaları</h4>
+            <ul>
+              <li><strong>Kaynak numaralarına tıklayın.</strong> Cevaptaki küçük numaralar, bilginin belgedeki yerini gösterir. Kontrol etmenin en kolay yolu budur.</li>
+              <li><strong>Bir konu, bir not defteri.</strong> Her ders ya da proje için ayrı bir not defteri açmak düzeni korur.</li>
+              <li><strong>Belgede olmayanı bilmez.</strong> Bu bir eksiklik değil, güvenilirliğinin sebebidir.</li>
+            </ul>
+          </div>
+
+          <a class="dugme dugme-ikincil" href="#notebooklm">NotebookLM ekranını adım adım görün →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========== NOTEBOOKLM REHBERİ ========== -->
+  <section id="notebooklm" class="bolum bolum-acik">
+    <div class="kap">
+      <h2>NotebookLM ekranı, adım adım</h2>
+      <p class="bolum-aciklama">
+        Animasyon adımları kendiliğinden ilerletir. İsterseniz durdurup kendi hızınızda gezebilirsiniz.
+      </p>
+
+      <div class="nlm" id="nlm">
+        <div class="nlm-sahne" aria-hidden="true">
+          <div class="tarayici">
+            <div class="tarayici-ust">
+              <span class="nokta"></span><span class="nokta"></span><span class="nokta"></span>
+              <span class="adres">notebooklm.google.com</span>
+            </div>
+
+            <!-- Adım 1: Ana ekran -->
+            <div class="nlm-ekran nlm-ana">
+              <p class="nlm-ana-baslik">NotebookLM'e hoş geldiniz</p>
+              <div class="nlm-ana-satir">
+                <div class="nlm-yeni hedef">＋<br>Yeni oluştur</div>
+                <div class="nlm-defter">📘<br>Eski not defteri</div>
+                <div class="nlm-defter">📗<br>Makaleler</div>
+              </div>
+              <div class="imlec imlec-1"></div>
+            </div>
+
+            <!-- Adım 2–5: Not defteri ekranı -->
+            <div class="nlm-ekran nlm-defter-ekran">
+              <div class="panel panel-kaynak">
+                <p class="panel-baslik">Kaynaklar</p>
+                <div class="kaynak-ekle">＋ Kaynak ekle</div>
+                <div class="kaynak-oge"><span>📄</span> Ders_notu.pdf <span class="tik">✓</span></div>
+                <div class="kaynak-alinti">"…hücre döngüsü dört evreden oluşur…"</div>
+              </div>
+              <div class="panel panel-sohbet">
+                <p class="panel-baslik">Sohbet</p>
+                <div class="balon balon-soru">Bu metnin ana fikirleri neler?</div>
+                <div class="balon balon-cevap">
+                  Metin üç ana fikir üzerine kurulu: hücre döngüsünün evreleri<span class="atif">1</span>,
+                  mitozun önemi<span class="atif">2</span> ve…
+                </div>
+                <div class="sohbet-kutu">Kaynaklarınız hakkında soru sorun…</div>
+              </div>
+              <div class="panel panel-studyo">
+                <p class="panel-baslik">Stüdyo</p>
+                <div class="studyo-izgara">
+                  <div class="studyo-oge studyo-ses">🎧 Sesli Özet</div>
+                  <div class="studyo-oge">🎬 Video Özet</div>
+                  <div class="studyo-oge">🧠 Zihin Haritası</div>
+                  <div class="studyo-oge">📑 Raporlar</div>
+                  <div class="studyo-oge">🃏 Bilgi Kartları</div>
+                  <div class="studyo-oge">✅ Test</div>
+                </div>
+                <div class="dalga"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nlm-anlatim">
+          <p class="nlm-sayac" id="nlm-sayac">Adım 1 / 5</p>
+          <h3 id="nlm-baslik">Yeni bir not defteri açın</h3>
+          <p id="nlm-metin" aria-live="polite">notebooklm.google.com adresine Google hesabınızla girin ve <strong>Yeni oluştur</strong> düğmesine tıklayın.</p>
+
+          <div class="nlm-noktalar" role="group" aria-label="Adımlar">
+            <button type="button" data-adim="0" aria-label="Adım 1">1</button>
+            <button type="button" data-adim="1" aria-label="Adım 2">2</button>
+            <button type="button" data-adim="2" aria-label="Adım 3">3</button>
+            <button type="button" data-adim="3" aria-label="Adım 4">4</button>
+            <button type="button" data-adim="4" aria-label="Adım 5">5</button>
+          </div>
+
+          <div class="nlm-kontrol">
+            <button type="button" class="dugme dugme-ikincil" id="nlm-geri">← Önceki</button>
+            <button type="button" class="dugme dugme-ikincil" id="nlm-oynat" aria-pressed="true">⏸ Durdur</button>
+            <button type="button" class="dugme" id="nlm-ileri">Sonraki →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="uc-bolum">
+        <div class="uc-kart"><strong>Sol: Kaynaklar</strong><span>Yüklediğiniz belgeler burada durur. İşaretli olanlar cevaplarda kullanılır.</span></div>
+        <div class="uc-kart"><strong>Orta: Sohbet</strong><span>Belgeleriniz hakkında soru sorduğunuz yer.</span></div>
+        <div class="uc-kart"><strong>Sağ: Stüdyo</strong><span>Tek tıkla sesli özet, zihin haritası, test gibi çıktılar üretilir.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BU HAFTA ========== -->
+  <section id="bu-hafta" class="bolum">
+    <div class="kap">
+      <div class="hafta-etiket hafta-etiket-buyuk">4. Hafta · Bu hafta</div>
+      <h2>Sıra sizde: Uygulama zamanı</h2>
+      <p class="bolum-aciklama">
+        Bu hafta ben anlatmıyorum, siz yapıyorsunuz. Görevleri sırayla deneyin.
+        Doğru ya da yanlış yok, amaç denemek.
+      </p>
+
+      <div class="destek" role="note">
+        <span class="destek-ikon" aria-hidden="true">🙋</span>
+        <p><strong>Takıldığınızda elinizi kaldırmanız yeterli.</strong> Hemen yanınıza geliyorum. Soru sormak bu atölyenin en değerli kısmı.</p>
+      </div>
+
+      <div class="ilerleme" aria-live="polite">
+        <div class="ilerleme-cubuk"><div class="ilerleme-dolu" id="ilerleme-dolu"></div></div>
+        <p id="ilerleme-metin">3 görevden 0 tanesi tamamlandı</p>
+      </div>
+
+      <!-- GÖREV 1 -->
+      <article class="gorev" id="gorev-1" aria-labelledby="g1-baslik">
+        <header class="gorev-ust">
+          <span class="gorev-no">Görev 1</span>
+          <span class="arac arac-gemini">Gemini</span>
+        </header>
+        <h3 id="g1-baslik">Bir PDF'i yapay zekaya özetletin</h3>
+        <p class="gorev-amac"><strong>Amaç:</strong> Kendi yazdığınız bir promptla, bir belgeyi istediğiniz biçimde özetletmek.</p>
+
+        <div class="gorev-dosya" data-gorev="1"></div>
+
+        <ol class="adimlar">
+          <li>Yukarıdaki <strong>PDF'i indirin</strong>. Bilgisayarınızda "İndirilenler" klasörüne kaydedilir.</li>
+          <li><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini'yi açın ↗</a> ve Google hesabınızla giriş yapın.</li>
+          <li>Yazı kutusunun solundaki <span class="tus">＋</span> işaretine, sonra <strong>Dosya yükle</strong>'ye tıklayın ve indirdiğiniz PDF'i seçin.</li>
+          <li><strong>Kendi promptunuzu yazın.</strong> 2. haftadaki dört parçayı hatırlayın: <em>Rol, Bağlam, Görev, Biçim</em>.</li>
+          <li>Cevabı okuyun ve <strong>en az bir kez geliştirin</strong>. Örneğin "daha kısa yap" ya da "öğrencilerin anlayacağı dille yaz".</li>
+        </ol>
+
+        <details class="ipucu">
+          <summary>İpucu ister misiniz?</summary>
+          <p>Boşlukları kendinize göre doldurarak başlayabilirsiniz:</p>
+          <p class="sablon">"Sen bir <u>&nbsp;…alanınız…&nbsp;</u> öğretim üyesisin. Bu PDF'i <u>&nbsp;…kimler için…&nbsp;</u> özetlemeni istiyorum. Özet <u>&nbsp;…kaç madde / kaç kelime…&nbsp;</u> olsun ve <u>&nbsp;…nasıl bir dille…&nbsp;</u> yazılsın."</p>
+        </details>
+
+        <label class="tamam"><input type="checkbox" data-gorev-tamam="1"> Bu görevi tamamladım</label>
+      </article>
+
+      <!-- GÖREV 2 -->
+      <article class="gorev" id="gorev-2" aria-labelledby="g2-baslik">
+        <header class="gorev-ust">
+          <span class="gorev-no">Görev 2</span>
+          <span class="arac arac-gemini">Gemini</span>
+        </header>
+        <h3 id="g2-baslik">Yeni bir konudan sınav sorusu yazdırın</h3>
+        <p class="gorev-amac"><strong>Amaç:</strong> Yapay zekaya soru hazırlatmak ve cevapları bir uzman gözüyle kontrol etmek.</p>
+
+        <div class="gorev-dosya" data-gorev="2"></div>
+
+        <ol class="adimlar">
+          <li>Yukarıdaki <strong>PDF'i indirin</strong>.</li>
+          <li>Gemini'de sol üstteki <strong>Yeni sohbet</strong>'e tıklayın. Önceki görev karışmasın.</li>
+          <li>PDF'i <span class="tus">＋</span> ile yükleyin ve <strong>soru yazdıran bir prompt</strong> yazın. Kaç soru, hangi türde (çoktan seçmeli, açık uçlu), hangi zorlukta olsun?</li>
+          <li><strong>Cevap anahtarı</strong> da isteyin.</li>
+          <li>Soruları kontrol edin: <strong>Yanlış ya da belirsiz bir soru var mı?</strong> Varsa yapay zekaya düzelttirin.</li>
+        </ol>
+
+        <details class="ipucu">
+          <summary>İpucu ister misiniz?</summary>
+          <p>Promptunuza şunları eklemeyi düşünün:</p>
+          <ul>
+            <li>"5 tane çoktan seçmeli soru hazırla, her birinde 4 seçenek olsun."</li>
+            <li>"Soruların en az ikisi yorum gerektirsin, ezber olmasın."</li>
+            <li>"Sonunda cevap anahtarını ve her cevabın kısa açıklamasını ver."</li>
+          </ul>
+        </details>
+
+        <label class="tamam"><input type="checkbox" data-gorev-tamam="2"> Bu görevi tamamladım</label>
+      </article>
+
+      <!-- GÖREV 3 -->
+      <article class="gorev" id="gorev-3" aria-labelledby="g3-baslik">
+        <header class="gorev-ust">
+          <span class="gorev-no">Görev 3</span>
+          <span class="arac arac-nlm">NotebookLM</span>
+        </header>
+        <h3 id="g3-baslik">Aynı belgeyi NotebookLM'de inceleyin</h3>
+        <p class="gorev-amac"><strong>Amaç:</strong> NotebookLM'in kaynak gösterme özelliğini görmek ve Gemini ile farkını fark etmek.</p>
+
+        <div class="gorev-dosya" data-gorev="1" data-not="Görev 1'deki PDF'i kullanacağız."></div>
+
+        <ol class="adimlar">
+          <li><a href="https://notebooklm.google.com" target="_blank" rel="noopener">NotebookLM'i açın ↗</a> ve <strong>Yeni oluştur</strong>'a tıklayın.</li>
+          <li>Görev 1'de kullandığınız <strong>PDF'i kaynak olarak yükleyin</strong>.</li>
+          <li>Sohbet kutusuna <strong>iki soru sorun</strong>. Örneğin "Ana fikirler neler?" ve merak ettiğiniz bir ayrıntı.</li>
+          <li>Cevaptaki <strong>küçük numaralardan birine tıklayın</strong>. Bilginin belgenin neresinden geldiğini görün.</li>
+          <li>Sağdaki <strong>Stüdyo</strong>'dan <strong>Sesli Özet</strong> ya da <strong>Test</strong>'i deneyin. Hazırlanması birkaç dakika sürebilir.</li>
+        </ol>
+
+        <details class="ipucu">
+          <summary>Düşünmek için bir soru</summary>
+          <p>Gemini'nin Görev 1'deki özeti ile NotebookLM'in cevapları arasında ne fark var? Hangisine daha çok güvendiniz, neden?</p>
+        </details>
+
+        <label class="tamam"><input type="checkbox" data-gorev-tamam="3"> Bu görevi tamamladım</label>
+      </article>
+
+      <div class="bonus">
+        <h3><span aria-hidden="true">⭐</span> Erken bitirenler için</h3>
+        <p>Kendi dersinizden bir belgeyle aynı adımları tekrarlayın. Kişisel veri içermediğinden emin olun.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DOSYALAR ========== -->
+  <section id="dosyalar" class="bolum bolum-acik">
+    <div class="kap">
+      <h2>Dosyalar</h2>
+      <p class="bolum-aciklama">Atölyede kullanacağımız belgelerin hepsi burada. İndirmek için düğmeye tıklayın.</p>
+      <ul class="dosya-listesi" id="dosya-listesi"></ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="alt">
+  <div class="kap">
+    <p>Yapay Zeka Atölyesi · Sorularınız için atölyede elinizi kaldırmanız yeterli 🙋</p>
+    <p><a href="#basla">↑ Sayfanın başına dön</a></p>
+  </div>
+</footer>
+
+<script src="ayarlar.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
