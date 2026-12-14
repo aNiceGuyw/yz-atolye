@@ -11,7 +11,7 @@
      dosyanın adını yazın.
 
   "gorev" alanı dosyanın hangi görevin içinde de
-  görüneceğini belirler (1, 2, 3 veya 4). Boş bırakırsanız
+  görüneceğini belirler (1'den 7'ye kadar). Boş bırakırsanız
   dosya sadece "Dosyalar" bölümünde görünür.
 
   Yeni dosya eklemek için { ... }, bloğunu kopyalayıp
@@ -21,8 +21,14 @@
 const DOSYALAR = [
   {
     baslik: "İşletme ders notu",
-    aciklama: "GGY 107 İşletme, Doç. Dr. Erol Demir, Ankara Üniversitesi Açık Ders Malzemeleri. Bütün görevlerde bu dosyayı kullanacağız.",
+    aciklama: "GGY 107 İşletme, Doç. Dr. Erol Demir, Ankara Üniversitesi Açık Ders Malzemeleri. Görev 1-4'te bu dosyayı kullanacağız.",
     dosya: "dosyalar/isletme-ders-notu.pdf",
     gorev: 1
+  },
+  {
+    baslik: "Örnek konut sigortası poliçesi",
+    aciklama: "Görev 6 için hazırlanmış kurgusal poliçe. Şirket, kişiler ve rakamlar gerçek değildir.",
+    dosya: "dosyalar/ornek-konut-sigortasi.pdf",
+    gorev: 6
   }
 ];

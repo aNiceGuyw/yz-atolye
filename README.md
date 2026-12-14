@@ -14,7 +14,7 @@ Akademisyenler için uygulamalı yapay zeka atölyesinin sitesi.
 - `index.html` — ana sayfa
 - `hafta-1.html`, `hafta-2.html`, `hafta-3.html` — haftalık özetler
 - `notebooklm.html` — animasyonlu NotebookLM rehberi
-- `uygulama.html`, `gorev-1.html` … `gorev-4.html` — bu haftanın görevleri
+- `uygulama.html`, `gorev-1.html` … `gorev-7.html` — bu haftanın görevleri
 - `dosyalar.html` — indirilebilir dosyalar
 - `stil.css` — renkler ve tasarım
 - `site.js` — animasyon, görev işaretleme, yazı boyutu

@@ -418,3 +418,12 @@ a:hover { color: var(--adacayi-koyu); text-decoration-thickness: 2.5px; }
 .izlence .site-adi, .izlence .site-adi[aria-current] { display: block; padding: 0; background: none; box-shadow: none; font-weight: 600; }
 .izlence .site-adi:hover { background: none; }
 .yakinda-isaret { margin-left: auto; font-size: .78rem; font-weight: 700; color: var(--murekkep-2); border: 1px solid var(--sis-koyu); padding: 0 8px; border-radius: 999px; white-space: nowrap; align-self: center; }
+/* Günlük hayat: e-posta örnekleri */
+.eposta { margin: 24px 0; padding: 20px 24px 22px; background: var(--kagit); border: 1px solid var(--sis-koyu); border-radius: 10px; }
+.eposta-ust { display: flex; flex-direction: column; gap: 2px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--sis); font-size: .92rem; color: var(--murekkep-2); }
+.eposta-ust b { color: var(--murekkep); }
+.eposta-metin { white-space: pre-line; line-height: 1.65; }
+.eposta .kopyala { margin-top: 16px; }
+.eposta .kopyala.kopyalandi { background: var(--fosfor-acik); border-color: var(--fosfor); }
+.soru-listesi { padding-left: 1.2em; }
+.soru-listesi li { margin-bottom: 6px; font-family: var(--font-baslik); }

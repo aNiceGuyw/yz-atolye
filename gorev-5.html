@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Görev 5 | Yapay Zeka Atölyesi</title>
+  <meta name="description" content="Akademisyenler için uygulamalı yapay zeka atölyesi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stil.css?v=13">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<div class="duzen">
+
+  <aside class="izlence" id="izlence">
+    <div class="izlence-ust">
+      <div>
+        <a class="site-adi" href="index.html">Yapay Zeka Atölyesi</a>
+        <p class="site-alt">Akademisyenler için beş haftalık uygulamalı atölye</p>
+      </div>
+      <button type="button" class="menu-dugme" aria-expanded="false" aria-controls="izlence-govde"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg> Menü</button>
+    </div>
+    <div class="izlence-govde" id="izlence-govde">
+      <nav aria-label="İzlence">
+        <h2 class="izlence-baslik">İzlence</h2>
+        <ol class="izlence-liste">
+          <li><a href="hafta-1.html"><span class="izlence-no">1</span> Tanışma</a></li>
+          <li><a href="hafta-2.html"><span class="izlence-no">2</span> Prompt yazımı</a></li>
+          <li><a href="hafta-3.html"><span class="izlence-no">3</span> Video ve NotebookLM</a></li>
+          <li>
+            <a href="uygulama.html"><span class="izlence-no">4</span> Uygulama <span class="bu-hafta-isaret">Bu hafta</span></a>
+            <ul class="gorev-alt-liste">
+              <li><a href="gorev-1.html" data-gorev-kart="1"><span class="durum" aria-hidden="true"></span> Görev 1: PDF özetletme</a></li>
+              <li><a href="gorev-2.html" data-gorev-kart="2"><span class="durum" aria-hidden="true"></span> Görev 2: Seviyeye göre uyarlama</a></li>
+              <li><a href="gorev-3.html" data-gorev-kart="3"><span class="durum" aria-hidden="true"></span> Görev 3: Soru yazdırma</a></li>
+              <li><a href="gorev-4.html" data-gorev-kart="4"><span class="durum" aria-hidden="true"></span> Görev 4: NotebookLM'de inceleme</a></li>
+              <li><a href="gorev-5.html" aria-current="page" data-gorev-kart="5"><span class="durum" aria-hidden="true"></span> Görev 5: E-postaya cevap</a></li>
+              <li><a href="gorev-6.html" data-gorev-kart="6"><span class="durum" aria-hidden="true"></span> Görev 6: Sigorta poliçesini sorma</a></li>
+              <li><a href="gorev-7.html" data-gorev-kart="7"><span class="durum" aria-hidden="true"></span> Görev 7: Excel'de yardım alma</a></li>
+            </ul>
+          </li>
+          <li><a href="hafta-5.html"><span class="izlence-no">5</span> 5. hafta <span class="yakinda-isaret">Yakında</span></a></li>
+        </ol>
+        <div class="izlence-ayrac"></div>
+        <ul>
+          <li><a href="dosyalar.html">Dosyalar</a></li>
+        </ul>
+      </nav>
+      <div class="yazi-boyutu" role="group" aria-label="Yazı boyutu">
+        <span>Yazı boyutu</span>
+        <button type="button" data-boyut="-1" aria-label="Yazıyı küçült">A−</button>
+        <button type="button" data-boyut="1" aria-label="Yazıyı büyüt">A+</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="icerik" id="icerik">
+    <div class="sayfa">
+<a class="geri" href="uygulama.html">Tüm görevler</a>
+      <p class="gorev-bilgi">Görev 5 / 7, Gemini ile</p>
+      <h1>Zor bir e-postaya cevap yazdırın</h1>
+      <p class="giris">Aşağıda size gelmiş gibi düşünebileceğiniz iki e-posta var. Birini Gemini'ye yapıştırıp ne cevap vermek istediğinizi tek cümleyle söyleyeceksiniz. Cevabı Gemini yazacak.</p>
+      <p class="sonuc"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg><span><strong>Sonunda elinizde:</strong> <span class="fosfor">Göndermeye hazır, kibar bir cevap taslağı.</span></span></p>
+
+      <h2>Gelen e-postalar</h2>
+
+      <figure class="eposta" aria-labelledby="eposta-1-konu">
+        <div class="eposta-ust">
+          <span><b>Kimden:</b> Ece Yıldız (1. sınıf öğrencisi)</span>
+          <span id="eposta-1-konu"><b>Konu:</b> Vize notum hakkında</span>
+        </div>
+        <div class="eposta-metin" id="eposta-1">Merhaba hocam,
+
+İşletmeye Giriş vize sınavından 45 aldım. 3. soruda verimlilik ile etkinlik arasındaki farkı yazdığımı düşünüyorum ama bu sorudan hiç puan alamamışım. Kağıdıma bakma imkânım olur mu?
+
+Bir de finalde bu açığı kapatmak için hangi konulara ağırlık vermemi önerirsiniz?
+
+İyi çalışmalar dilerim,
+Ece Yıldız</div>
+        <button type="button" class="dugme dugme-ikincil dugme-kucuk kopyala" data-kopyala="eposta-1" data-konu="Vize notum hakkında">E-postayı kopyala</button>
+      </figure>
+
+      <figure class="eposta" aria-labelledby="eposta-2-konu">
+        <div class="eposta-ust">
+          <span><b>Kimden:</b> Bölüm Başkanı</span>
+          <span id="eposta-2-konu"><b>Konu:</b> Bahar dönemi Erasmus koordinatörlüğü</span>
+        </div>
+        <div class="eposta-metin" id="eposta-2">Değerli hocam,
+
+Bildiğiniz gibi Erasmus koordinatörümüz bahar döneminde yurt dışında olacak. Bölüm kurulunda bu görevi geçici olarak sizin üstlenmeniz önerildi.
+
+Görev; öğrenci başvurularının değerlendirilmesini, anlaşmalı üniversitelerle yazışmaları ve ayda bir yapılan koordinasyon toplantısına katılımı kapsıyor.
+
+Uygun olup olmadığınızı cuma gününe kadar bildirirseniz sevinirim.
+
+Saygılarımla,
+Bölüm Başkanı</div>
+        <button type="button" class="dugme dugme-ikincil dugme-kucuk kopyala" data-kopyala="eposta-2" data-konu="Bahar dönemi Erasmus koordinatörlüğü">E-postayı kopyala</button>
+      </figure>
+
+      <h2>Adımlar</h2>
+      <ol class="adimlar">
+        <li>
+          <span class="adim-baslik">E-postalardan birini kopyalayın</span>
+          <span class="adim-acik">E-postanın altındaki <strong>E-postayı kopyala</strong> düğmesine tıklayın.</span>
+        </li>
+        <li>
+          <span class="adim-baslik">Gemini'ye yapıştırın</span>
+          <span class="adim-acik">Yeni bir sohbet açın. Yazı kutusuna sağ tıklayıp <strong>Yapıştır</strong>'ı seçin.</span>
+          <a class="dugme dugme-ikincil adim-dugme" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini'yi yeni sekmede aç <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+        </li>
+        <li>
+          <span class="adim-baslik">Ne cevap vermek istediğinizi yazın</span>
+          <span class="adim-acik">E-postanın altına bir iki cümle ekleyin: ne diyeceksiniz, nasıl bir dille?</span>
+        </li>
+        <li>
+          <span class="adim-baslik">Cevabı okuyup düzelttirin</span>
+          <span class="adim-acik">"Daha kısa yaz", "biraz daha sıcak olsun" gibi. Beğendiğinizde kopyalayıp kendi e-postanıza yapıştırırsınız.</span>
+        </li>
+      </ol>
+
+      <details class="ipucu">
+        <summary>Örnek promptlar</summary>
+        <div class="ipucu-ic">
+          <p class="sablon">"Bu e-postaya cevap yaz. Kağıdını görebileceğini, <u>salı 14.00'te</u> ofisime gelebileceğini söyle. Finalde hangi konulara çalışması gerektiğini de kısaca anlat. Sıcak ama resmi bir dil kullan."</p>
+          <p class="sablon">"Bu görevi <u>kibarca reddetmek</u> istiyorum. Bu dönem ders yüküm çok fazla. Yerine toplantılara destek olabileceğimi söyle. Kısa ve saygılı olsun."</p>
+          <p style="margin:14px 0 0">Kendi e-postalarınızda öğrenci adı ve numarası gibi kişisel bilgileri yapıştırmadan önce silin.</p>
+        </div>
+      </details>
+
+
+      <div class="gorev-son">
+        <p>Bitirdiniz mi?</p>
+        <button type="button" class="dugme" data-tamam="5">Görevi tamamladım</button>
+      </div>
+
+      <section class="tamam-panel" id="tamam-panel" tabindex="-1" aria-live="polite" hidden>
+        <svg class="tamam-isaret" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40"/><path d="M26 43l11 11 21-23"/></svg>
+        <h2>Görev 5 tamamlandı</h2>
+        <p class="tamam-metin"></p>
+        <div class="tamam-ilerleme" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="dugmeler">
+          <a class="dugme" href="gorev-6.html">Görev 6'e geç</a>
+          <a class="dugme dugme-ikincil" href="uygulama.html">Tüm görevler</a>
+        </div>
+        <button type="button" class="geri-al">Henüz bitmedi, geri al</button>
+      </section>
+
+      <p class="alt-not">Yapay Zeka Atölyesi, akademisyenler için uygulamalı yapay zeka eğitimi.</p>
+    </div>
+  </main>
+</div>
+
+<script src="ayarlar.js?v=13"></script>
+<script src="site.js?v=13"></script>
+</body>
+</html>
